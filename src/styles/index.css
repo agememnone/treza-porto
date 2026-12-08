@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --c-black: #000000;
+    --c-near-black: #1d1d1f;
+    --c-off-white: #f5f5f7;
+    --c-white: #ffffff;
+    --c-text-secondary: #86868b;
+    --c-accent: #0071e3;
+    --c-accent-hover: #0077ed;
+    --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+    --space-section-desktop: 140px;
+    --space-section-mobile: 84px;
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* No overflow-x: hidden here deliberately: it would make html/body a
+     scroll-container ancestor of our position: sticky elements (the pinned
+     Machine preview), which breaks sticky positioning. Horizontal overflow
+     is prevented at the layout level instead (verified at 375/768/1440px). */
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background: var(--c-white);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter',
+      'Helvetica Neue', Arial, sans-serif;
+    color: var(--c-near-black);
+    font-size: 17px;
+    line-height: 1.47059;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* Visible focus rings everywhere — never removed */
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Custom component classes live in Tailwind's "components" layer so that
+   Tailwind's own utilities (hidden, md:inline-flex, etc.) always win the
+   cascade over these, regardless of source order in this file. */
+@layer components {
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c-text-secondary);
+  }
+
+  .pill-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 980px;
+    font-size: 17px;
+    padding: 12px 22px;
+    background: var(--c-accent);
+    color: #fff;
+    transition: background-color 400ms var(--ease-apple), transform 300ms var(--ease-apple);
+    white-space: nowrap;
+  }
+
+  .pill-button:hover {
+    background: var(--c-accent-hover);
+  }
+
+  .pill-button:active {
+    transform: scale(0.97);
+  }
+
+  .chevron-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--c-accent);
+    font-size: 17px;
+    transition: color 300ms var(--ease-apple);
+  }
+
+  .chevron-link:hover {
+    color: var(--c-accent-hover);
+  }
+
+  .chevron-link .chev {
+    display: inline-block;
+    transition: transform 300ms var(--ease-apple);
+  }
+
+  .chevron-link:hover .chev {
+    transform: translateX(3px);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+    transition: opacity 800ms var(--ease-apple), transform 800ms var(--ease-apple),
+      filter 800ms var(--ease-apple);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+  }
+
+  .marquee-row:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Reduced motion: show everything in its final state, no scrubbing/looping */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

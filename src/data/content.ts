@@ -1,0 +1,193 @@
+// All copy and data for the Treza. portfolio lives here so it can be
+// swapped for real content later. Every name below is invented.
+
+export const nav = {
+  wordmark: 'Treza.',
+  links: [
+    { label: 'Work', href: '#capabilities' },
+    { label: 'Machine', href: '#machine' },
+    { label: 'Dashboard', href: '#dashboard' },
+    { label: 'Reviews', href: '#reviews' },
+    { label: 'Contact', href: '#contact' },
+  ],
+  cta: 'Hire me',
+};
+
+export const hero = {
+  eyebrow: 'Mechanical Engineer',
+  headlineLines: ['Precision, engineered', 'to move.'],
+  subhead: 'From concept sketch to certified assembly — designed, analyzed, and built to tolerance.',
+  links: [
+    { label: 'Learn more', href: '#capabilities' },
+    { label: 'Buy', href: '#contact' },
+  ],
+};
+
+export const machine = {
+  eyebrow: 'Interactive preview',
+  title: 'Every part, considered.',
+  subhead: 'Scroll to assemble the mechanism, then drag to inspect it.',
+  togglePill: { exploded: 'Exploded', assembled: 'Assembled' },
+  callouts: [
+    { text: 'Helical gear, 42 teeth', threshold: 0.28 },
+    { text: 'Crank throw 38 mm', threshold: 0.55 },
+    { text: 'Material: 7075-T6 aluminum', threshold: 0.8 },
+  ],
+  canvasAriaLabel:
+    'Interactive 3D preview of a mechanical gear and crank assembly. Scroll to assemble the parts and orbit the camera; after the sequence, drag to rotate the model.',
+};
+
+export type Capability = {
+  title: string;
+  number: string;
+  copy: string;
+  tone: 'dark' | 'light';
+};
+
+export const capabilities: Capability[] = [
+  {
+    title: 'CAD & Simulation',
+    number: '01',
+    copy: 'Parametric models and FEA validation before a single part is cut.',
+    tone: 'dark',
+  },
+  {
+    title: 'Thermal & Fluids',
+    number: '02',
+    copy: 'CFD-driven cooling paths and thermal budgets for demanding duty cycles.',
+    tone: 'light',
+  },
+  {
+    title: 'Product Design',
+    number: '03',
+    copy: 'Industrial design and mechanism design developed side by side.',
+    tone: 'dark',
+  },
+  {
+    title: 'Manufacturing & DFM',
+    number: '04',
+    copy: 'Tolerance stacks and process selection that keep cost and yield in balance.',
+    tone: 'light',
+  },
+  {
+    title: 'Prototyping',
+    number: '05',
+    copy: 'Rapid iterations in print, machined aluminum, and sheet metal.',
+    tone: 'dark',
+  },
+  {
+    title: 'Systems Integration',
+    number: '06',
+    copy: 'Mechanical, electrical, and firmware teams aligned on one interface spec.',
+    tone: 'light',
+  },
+];
+
+export const dashboard = {
+  heading: 'Performance at a glance.',
+  stats: [
+    { label: 'Projects delivered', value: 120, suffix: '+' },
+    { label: 'Years experience', value: 8, suffix: '' },
+    { label: 'Efficiency gain', value: 34, suffix: '%' },
+    { label: 'Patents', value: 3, suffix: '' },
+  ],
+  chart: {
+    title: 'Projects per year',
+    years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+    values: [6, 9, 14, 17, 22, 27, 31],
+  },
+  rings: [
+    { label: 'Design', value: 96 },
+    { label: 'Analysis', value: 88 },
+    { label: 'Prototyping', value: 92 },
+    { label: 'Manufacturing', value: 84 },
+  ],
+  table: {
+    columns: ['Project', 'Sector', 'Status', 'Year'],
+    rows: [
+      ['Orbital Gear Reducer', 'Aerospace', 'Shipped', '2025'],
+      ['Thermal Bus Cold Plate', 'EV Powertrain', 'Shipped', '2024'],
+      ['Subsea Actuator Housing', 'Marine', 'In field test', '2024'],
+      ['Modular Conveyor Cell', 'Industrial', 'Shipped', '2023'],
+      ['Compact Crank Assembly', 'Robotics', 'Shipped', '2023'],
+      ['Precision Collet System', 'Manufacturing', 'In development', '2025'],
+    ],
+  },
+};
+
+export type Review = {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  initials: string;
+};
+
+export const reviewCompanies = [
+  'Northwind Dynamics',
+  'Aerolith Systems',
+  'Vantor Robotics',
+  'Halcyon Motors',
+  'Meridian Energy',
+  'Cobalt Forge',
+  'Altura Marine',
+  'Helix Industrial',
+];
+
+export const reviews: Review[] = [
+  {
+    quote:
+      'Treza cut our gearbox vibration by half with a single bearing-preload change. The prototype cycle that used to take us six weeks took eleven days.',
+    name: 'Dana Whitfield',
+    role: 'VP Engineering',
+    company: 'Aerolith Systems',
+    initials: 'DW',
+  },
+  {
+    quote:
+      'The tolerance stack-up on our housing had been silently failing audits for a year. Treza found it in an afternoon and redesigned the datum scheme the same week.',
+    name: 'Marcus Oyelaran',
+    role: 'Founder and CEO',
+    company: 'Cobalt Forge',
+    initials: 'MO',
+  },
+  {
+    quote:
+      'We went from a machined bracket to a stamped one without losing stiffness. That single DFM pass took forty percent out of our per-unit cost.',
+    name: 'Priya Ashton',
+    role: 'Director of Manufacturing',
+    company: 'Northwind Dynamics',
+    initials: 'PA',
+  },
+  {
+    quote:
+      'Our crank assembly ran hot under sustained load for months. Treza traced it to a thermal path nobody had modeled and resolved it in one prototype round.',
+    name: 'Leif Haugen',
+    role: 'Chief Engineer',
+    company: 'Halcyon Motors',
+    initials: 'LH',
+  },
+  {
+    quote:
+      'The subsea actuator housing needed to survive conditions our in-house team had never designed for. Treza delivered a sealed, serviceable design on the first try.',
+    name: 'Renata Souza',
+    role: 'Head of Product',
+    company: 'Altura Marine',
+    initials: 'RS',
+  },
+  {
+    quote:
+      'Shortening our prototype cycle meant we could test three mechanism concepts instead of one. That changed the whole direction of the product.',
+    name: 'Tomas Berger',
+    role: 'VP Engineering',
+    company: 'Vantor Robotics',
+    initials: 'TB',
+  },
+];
+
+export const contact = {
+  heading: 'Let’s engineer what’s next.',
+  email: 'hello@treza.example',
+  footerLinks: ['Work', 'Machine', 'Dashboard', 'Reviews', 'Contact'],
+  footerNote: '© 2026 Treza. All rights reserved. This is a fictional portfolio built for demonstration.',
+};
