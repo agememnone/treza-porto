@@ -26,15 +26,9 @@ export const hero = {
 export const machine = {
   eyebrow: 'Interactive preview',
   title: 'Every part, considered.',
-  subhead: 'Scroll to assemble the mechanism, then drag to inspect it.',
-  togglePill: { exploded: 'Exploded', assembled: 'Assembled' },
-  callouts: [
-    { text: 'Helical gear, 42 teeth', threshold: 0.28 },
-    { text: 'Crank throw 38 mm', threshold: 0.55 },
-    { text: 'Material: 7075-T6 aluminum', threshold: 0.8 },
-  ],
+  subhead: 'Drag to inspect the model from every angle.',
   canvasAriaLabel:
-    'Interactive 3D preview of a mechanical gear and crank assembly. Scroll to assemble the parts and orbit the camera; after the sequence, drag to rotate the model.',
+    'Interactive 3D preview area. Drag to rotate the model and view it from every angle.',
 };
 
 export type Capability = {
@@ -42,6 +36,12 @@ export type Capability = {
   number: string;
   copy: string;
   tone: 'dark' | 'light';
+  /**
+   * Path to a project photo for this tile, e.g. "/images/capabilities/cad-simulation.jpg".
+   * Drop the file into /public/images/capabilities/ and set the path here —
+   * leave undefined to keep the placeholder frame shown below.
+   */
+  image?: string;
 };
 
 export const capabilities: Capability[] = [
@@ -50,36 +50,42 @@ export const capabilities: Capability[] = [
     number: '01',
     copy: 'Parametric models and FEA validation before a single part is cut.',
     tone: 'dark',
+    image: undefined,
   },
   {
     title: 'Thermal & Fluids',
     number: '02',
     copy: 'CFD-driven cooling paths and thermal budgets for demanding duty cycles.',
     tone: 'light',
+    image: undefined,
   },
   {
     title: 'Product Design',
     number: '03',
     copy: 'Industrial design and mechanism design developed side by side.',
     tone: 'dark',
+    image: undefined,
   },
   {
     title: 'Manufacturing & DFM',
     number: '04',
     copy: 'Tolerance stacks and process selection that keep cost and yield in balance.',
     tone: 'light',
+    image: undefined,
   },
   {
     title: 'Prototyping',
     number: '05',
     copy: 'Rapid iterations in print, machined aluminum, and sheet metal.',
     tone: 'dark',
+    image: undefined,
   },
   {
     title: 'Systems Integration',
     number: '06',
     copy: 'Mechanical, electrical, and firmware teams aligned on one interface spec.',
     tone: 'light',
+    image: undefined,
   },
 ];
 
