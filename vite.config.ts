@@ -3,13 +3,14 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 // The only chunk over the default 500kB warning limit is the lazy-loaded
-// three.js/@react-three/drei "Environment" chunk, shared by the Hero's
-// peeking object and the pinned Machine preview. It is never part of the
-// above-the-fold bundle (both consumers are React.lazy + Suspense), so the
-// warning is raised here rather than code-split further.
+// MachineCanvas chunk, which bundles three.js + @react-three/drei (the only
+// consumer of them now that the hero's peeking 3D object has been removed).
+// It is never part of the above-the-fold bundle — MachineCanvas is loaded
+// via React.lazy + Suspense from MachineScene — so the warning is raised
+// here rather than code-split further.
 export default defineConfig({
   plugins: [react()],
   build: {
-    chunkSizeWarningLimit: 900,
+    chunkSizeWarningLimit: 1000,
   },
 })

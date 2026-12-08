@@ -1,14 +1,11 @@
-import { Suspense, lazy, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { hero } from '../data/content';
 import { scrollToId } from '../lib/scrollTo';
 
-const HeroObject = lazy(() => import('./HeroObject'));
-
 export default function Hero() {
   const lineRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const textWrapRef = useRef<HTMLDivElement | null>(null);
-  const objectWrapRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +32,6 @@ export default function Hero() {
     const onScroll = () => {
       const y = window.scrollY;
       if (textWrapRef.current) textWrapRef.current.style.transform = `translateY(${y * 0.1}px)`;
-      if (objectWrapRef.current) objectWrapRef.current.style.transform = `translateY(${y * -0.1}px)`;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -78,16 +74,6 @@ export default function Hero() {
             </a>
           ))}
         </div>
-      </div>
-
-      <div
-        ref={objectWrapRef}
-        className="pointer-events-none absolute bottom-[-34%] left-1/2 z-0 h-[42%] w-[70%] max-w-[520px] -translate-x-1/2 md:bottom-[-30%] md:h-[48%]"
-        aria-hidden="true"
-      >
-        <Suspense fallback={<div className="h-full w-full" />}>
-          <HeroObject />
-        </Suspense>
       </div>
     </section>
   );

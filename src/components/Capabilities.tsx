@@ -4,7 +4,7 @@ import { useReveal, useStaggerReveal } from '../hooks/useReveal';
 function PhotoSlot({ cap }: { cap: Capability }) {
   if (cap.image) {
     return (
-      <div className="relative -mx-8 -mt-8 mb-6 aspect-[16/10] overflow-hidden rounded-t-card">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card md:aspect-auto md:h-full">
         <img src={cap.image} alt={`${cap.title} project photo`} className="h-full w-full object-cover" />
       </div>
     );
@@ -15,7 +15,7 @@ function PhotoSlot({ cap }: { cap: Capability }) {
   // and dropping the file into /public/images/capabilities/.
   return (
     <div
-      className={`relative -mx-8 -mt-8 mb-6 flex aspect-[16/10] items-center justify-center overflow-hidden rounded-t-card border-b ${
+      className={`flex aspect-[4/3] w-full items-center justify-center rounded-card border md:aspect-auto md:h-full ${
         cap.tone === 'dark' ? 'border-white/10 bg-white/5' : 'border-black/10 bg-black/5'
       }`}
     >
@@ -37,7 +37,7 @@ function PhotoSlot({ cap }: { cap: Capability }) {
 
 export default function Capabilities() {
   const headingRef = useReveal<HTMLDivElement>();
-  const gridRef = useStaggerReveal<HTMLDivElement>(80);
+  const listRef = useStaggerReveal<HTMLDivElement>(100);
 
   return (
     <section id="capabilities" className="w-full bg-white px-5 py-[var(--space-section-mobile)] md:py-[var(--space-section-desktop)]">
@@ -49,35 +49,38 @@ export default function Capabilities() {
           </h2>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map((cap) => (
-            <div
-              key={cap.title}
-              className={`reveal flex flex-col justify-between rounded-card p-8 transition-transform duration-500 hover:-translate-y-1 ${
-                cap.tone === 'dark' ? 'bg-near-black text-white' : 'bg-off-white text-near-black'
-              }`}
-            >
-              <PhotoSlot cap={cap} />
-
-              <span
-                className={`text-[13px] font-semibold ${
-                  cap.tone === 'dark' ? 'text-white/50' : 'text-text-secondary'
-                }`}
+        {/* Vertical, stacked list — image and description alternate sides
+            (zig-zag) on wider screens, and stack image-above-text on mobile. */}
+        <div ref={listRef} className="flex flex-col gap-5">
+          {capabilities.map((cap, i) => {
+            const reversed = i % 2 === 1;
+            return (
+              <div
+                key={cap.title}
+                className={`reveal flex flex-col gap-6 rounded-card p-8 md:min-h-[320px] md:gap-10 md:p-10 ${
+                  reversed ? 'md:flex-row-reverse' : 'md:flex-row'
+                } ${cap.tone === 'dark' ? 'bg-near-black text-white' : 'bg-off-white text-near-black'}`}
               >
-                {cap.number}
-              </span>
-              <div className="flex flex-col gap-2">
-                <h3 className="text-[22px] font-semibold tracking-tight2">{cap.title}</h3>
-                <p
-                  className={`text-[15px] leading-snug ${
-                    cap.tone === 'dark' ? 'text-white/70' : 'text-text-secondary'
-                  }`}
-                >
-                  {cap.copy}
-                </p>
+                <div className="md:w-[42%] md:shrink-0">
+                  <PhotoSlot cap={cap} />
+                </div>
+
+                <div className="flex flex-1 flex-col justify-center gap-3">
+                  <span className={`text-[13px] font-semibold ${cap.tone === 'dark' ? 'text-white/50' : 'text-text-secondary'}`}>
+                    {cap.number}
+                  </span>
+                  <h3 className="text-[26px] font-semibold tracking-tight2 md:text-[30px]">{cap.title}</h3>
+                  <p
+                    className={`max-w-md text-[16px] leading-relaxed ${
+                      cap.tone === 'dark' ? 'text-white/70' : 'text-text-secondary'
+                    }`}
+                  >
+                    {cap.copy}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
