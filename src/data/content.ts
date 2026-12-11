@@ -37,9 +37,11 @@ export type Capability = {
   copy: string;
   tone: 'dark' | 'light';
   /**
-   * Path to a project photo for this tile, e.g. "/images/capabilities/cad-simulation.jpg".
-   * Drop the file into /public/images/capabilities/ and set the path here —
-   * leave undefined to keep the placeholder frame shown below.
+   * Path to this tile's photo. Points at a dummy illustration by default —
+   * replace the file at the same path with your own project photo (a
+   * transparent-background PNG works fine; it's rendered with object-fit:
+   * contain over the tile's own background, not cropped to fill), or swap
+   * the path for a new file under /public/images/capabilities/.
    */
   image?: string;
 };
@@ -50,42 +52,42 @@ export const capabilities: Capability[] = [
     number: '01',
     copy: 'Parametric models and FEA validation before a single part is cut.',
     tone: 'dark',
-    image: undefined,
+    image: '/images/capabilities/cad-simulation.svg',
   },
   {
     title: 'Thermal & Fluids',
     number: '02',
     copy: 'CFD-driven cooling paths and thermal budgets for demanding duty cycles.',
     tone: 'light',
-    image: undefined,
+    image: '/images/capabilities/thermal-fluids.svg',
   },
   {
     title: 'Product Design',
     number: '03',
     copy: 'Industrial design and mechanism design developed side by side.',
     tone: 'dark',
-    image: undefined,
+    image: '/images/capabilities/product-design.svg',
   },
   {
     title: 'Manufacturing & DFM',
     number: '04',
     copy: 'Tolerance stacks and process selection that keep cost and yield in balance.',
     tone: 'light',
-    image: undefined,
+    image: '/images/capabilities/manufacturing-dfm.svg',
   },
   {
     title: 'Prototyping',
     number: '05',
     copy: 'Rapid iterations in print, machined aluminum, and sheet metal.',
     tone: 'dark',
-    image: undefined,
+    image: '/images/capabilities/prototyping.svg',
   },
   {
     title: 'Systems Integration',
     number: '06',
     copy: 'Mechanical, electrical, and firmware teams aligned on one interface spec.',
     tone: 'light',
-    image: undefined,
+    image: '/images/capabilities/systems-integration.svg',
   },
 ];
 
@@ -194,6 +196,24 @@ export const reviews: Review[] = [
 export const contact = {
   heading: 'Let’s engineer what’s next.',
   email: 'hello@treza.example',
+  // Dummy contact handles — replace with your real profile/number.
+  linkedinUrl: 'https://www.linkedin.com/in/treza-example',
+  whatsappNumber: '+62 812-3456-7890',
+  whatsappUrl: 'https://wa.me/628123456789',
   footerLinks: ['Work', 'Machine', 'Dashboard', 'Reviews', 'Contact'],
   footerNote: '© 2026 Treza. All rights reserved. This is a fictional portfolio built for demonstration.',
+};
+
+export const collaborationForm = {
+  eyebrow: 'Start a project',
+  heading: 'Tell me about your project.',
+  subhead: 'Fill this in and it opens a pre-filled email you can review and send — no account or sign-up needed.',
+  fields: {
+    name: { label: 'Name', placeholder: 'Your full name' },
+    phone: { label: 'Phone number (WhatsApp)', placeholder: '+62 8xx-xxxx-xxxx' },
+    email: { label: 'Email', placeholder: 'you@example.com' },
+    request: { label: 'Project request', placeholder: 'What are you looking to build? Scope, timeline, budget range...' },
+  },
+  submitLabel: 'Send via email',
+  note: 'This opens your email app with the details filled in — you can review before sending.',
 };

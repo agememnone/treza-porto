@@ -2,60 +2,35 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { dashboard } from '../data/content';
-import { useReveal, useStaggerReveal } from '../hooks/useReveal';
+import { useReveal, useStaggerReveal, useActiveInView } from '../hooks/useReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function useInView<T extends HTMLElement>(threshold = 0.5) {
-  const ref = useRef<T | null>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      setInView(true);
-      return;
-    }
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          obs.disconnect();
-        }
-      },
-      { threshold }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [threshold]);
-
-  return { ref, inView };
-}
-
-function StatCard({ label, value, suffix }: { label: string; value: number; suffix: string }) {
-  const { ref, inView } = useInView<HTMLDivElement>(0.6);
+function StatCard({ label, value, suffix, active }: { label: string; value: number; suffix: string; active: boolean }) {
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       setDisplay(value);
       return;
     }
+    if (!active) {
+      setDisplay(0);
+      return;
+    }
     const obj = { v: 0 };
-    gsap.to(obj, {
+    const tween = gsap.to(obj, {
       v: value,
       duration: 1.6,
       ease: 'power2.out',
       onUpdate: () => setDisplay(Math.round(obj.v)),
     });
-  }, [inView, value]);
+    return () => { tween.kill(); };
+  }, [active, value]);
 
   return (
-    <div ref={ref} className="glass-card flex flex-col gap-2 p-7">
+    <div className="glass-card flex flex-col gap-2 p-7">
       <span className="text-[clamp(2rem,3.4vw,2.8rem)] font-semibold tracking-tight2 text-white">
         {display}
         {suffix}
@@ -65,8 +40,7 @@ function StatCard({ label, value, suffix }: { label: string; value: number; suff
   );
 }
 
-function LineChart() {
-  const { ref, inView } = useInView<HTMLDivElement>(0.4);
+function LineChart({ active }: { active: boolean }) {
   const pathRef = useRef<SVGPathElement | null>(null);
   const { years, values } = dashboard.chart;
 
@@ -80,7 +54,7 @@ function LineChart() {
 
   useEffect(() => {
     const el = pathRef.current;
-    if (!el || !inView) return;
+    if (!el) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const length = el.getTotalLength();
     if (reduced) {
@@ -88,12 +62,17 @@ function LineChart() {
       return;
     }
     el.style.strokeDasharray = `${length}`;
+    if (!active) {
+      el.style.strokeDashoffset = `${length}`;
+      return;
+    }
     el.style.strokeDashoffset = `${length}`;
-    gsap.to(el, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.out' });
-  }, [inView]);
+    const tween = gsap.to(el, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.out' });
+    return () => { tween.kill(); };
+  }, [active]);
 
   return (
-    <div ref={ref} className="glass-card col-span-1 p-7 md:col-span-2">
+    <div className="glass-card col-span-1 p-7 md:col-span-2">
       <h3 className="mb-4 text-[15px] font-medium text-white/80">{dashboard.chart.title}</h3>
       <svg
         viewBox={`0 0 ${w} ${h}`}
@@ -122,12 +101,11 @@ function LineChart() {
   );
 }
 
-function RadialRings() {
-  const { ref, inView } = useInView<HTMLDivElement>(0.5);
+function RadialRings({ active }: { active: boolean }) {
   return (
-    <div ref={ref} className="glass-card flex flex-wrap items-center justify-around gap-6 p-7">
+    <div className="glass-card flex flex-wrap items-center justify-around gap-6 p-7">
       {dashboard.rings.map((r) => (
-        <Ring key={r.label} label={r.label} value={r.value} animate={inView} />
+        <Ring key={r.label} label={r.label} value={r.value} animate={active} />
       ))}
     </div>
   );
@@ -140,18 +118,23 @@ function Ring({ label, value, animate }: { label: string; value: number; animate
 
   useEffect(() => {
     const el = circleRef.current;
-    if (!el || !animate) return;
+    if (!el) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const target = circumference - (value / 100) * circumference;
     if (reduced) {
       el.style.strokeDashoffset = `${target}`;
       return;
     }
-    gsap.fromTo(
+    if (!animate) {
+      el.style.strokeDashoffset = `${circumference}`;
+      return;
+    }
+    const tween = gsap.fromTo(
       el,
       { strokeDashoffset: circumference },
       { strokeDashoffset: target, duration: 1.4, ease: 'power2.out' }
     );
+    return () => { tween.kill(); };
   }, [animate, circumference, value]);
 
   return (
@@ -211,7 +194,17 @@ function ProjectTable() {
 
 export default function Dashboard() {
   const headingRef = useReveal<HTMLDivElement>();
-  const gridRef = useStaggerReveal<HTMLDivElement>(80);
+  const staggerRef = useStaggerReveal<HTMLDivElement>(80);
+  // One shared trigger drives every count-up / chart-draw / ring animation
+  // in this grid, instead of each having its own observer (see useReveal.ts
+  // for why: several independent observers watching nearby elements proved
+  // unreliable on repeated re-entry; one shared source of truth is not).
+  const { ref: activeRef, active } = useActiveInView<HTMLDivElement>();
+
+  const setGridRef = (el: HTMLDivElement | null) => {
+    staggerRef.current = el;
+    activeRef.current = el;
+  };
 
   return (
     <section
@@ -226,17 +219,17 @@ export default function Dashboard() {
           </h2>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div ref={setGridRef} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {dashboard.stats.map((s) => (
             <div key={s.label} className="reveal">
-              <StatCard label={s.label} value={s.value} suffix={s.suffix} />
+              <StatCard label={s.label} value={s.value} suffix={s.suffix} active={active} />
             </div>
           ))}
           <div className="reveal sm:col-span-2 lg:col-span-2">
-            <LineChart />
+            <LineChart active={active} />
           </div>
           <div className="reveal sm:col-span-2 lg:col-span-2">
-            <RadialRings />
+            <RadialRings active={active} />
           </div>
           <div className="reveal sm:col-span-2 lg:col-span-4">
             <ProjectTable />

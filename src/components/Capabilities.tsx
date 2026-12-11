@@ -2,35 +2,33 @@ import { capabilities, type Capability } from '../data/content';
 import { useReveal, useStaggerReveal } from '../hooks/useReveal';
 
 function PhotoSlot({ cap }: { cap: Capability }) {
+  // No border/frame around the photo by design — it sits directly on the
+  // tile's own background. object-contain (rather than cover) means a
+  // transparent-background PNG you drop in later is never cropped and
+  // shows the tile's tone behind it correctly, instead of being stretched
+  // or sliced to fill the box.
   if (cap.image) {
     return (
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card md:aspect-auto md:h-full">
-        <img src={cap.image} alt={`${cap.title} project photo`} className="h-full w-full object-cover" />
+      <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-card md:aspect-auto md:h-full">
+        <img
+          src={cap.image}
+          alt={`${cap.title} project photo`}
+          className="h-full w-full object-contain"
+        />
       </div>
     );
   }
 
-  // Placeholder: a clearly-marked slot ready for a real project photo.
-  // Add one by setting `image` on this capability in src/data/content.ts,
-  // and dropping the file into /public/images/capabilities/.
+  // Empty state: shown only if `image` is cleared in src/data/content.ts.
   return (
     <div
-      className={`flex aspect-[4/3] w-full items-center justify-center rounded-card border md:aspect-auto md:h-full ${
-        cap.tone === 'dark' ? 'border-white/10 bg-white/5' : 'border-black/10 bg-black/5'
+      className={`flex aspect-[4/3] w-full items-center justify-center rounded-card md:aspect-auto md:h-full ${
+        cap.tone === 'dark' ? 'bg-white/5' : 'bg-black/5'
       }`}
     >
-      <div
-        className={`flex flex-col items-center gap-2 ${
-          cap.tone === 'dark' ? 'text-white/35' : 'text-near-black/30'
-        }`}
-      >
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2" y="6" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M8 6l1.5-2h5L16 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="12" cy="13" r="3.5" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-        <span className="text-[11px] font-medium uppercase tracking-wide">Add project photo</span>
-      </div>
+      <span className={`text-[11px] font-medium uppercase tracking-wide ${cap.tone === 'dark' ? 'text-white/30' : 'text-near-black/25'}`}>
+        No photo yet
+      </span>
     </div>
   );
 }

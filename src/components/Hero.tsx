@@ -44,7 +44,7 @@ export default function Hero() {
     >
       <div ref={textWrapRef} className="relative z-10 flex flex-col items-center gap-6">
         <p className="eyebrow">{hero.eyebrow}</p>
-        <h1 className="max-w-4xl text-[clamp(2.5rem,8vw,6rem)] font-semibold leading-[1.02] tracking-tight2 text-near-black">
+        <h1 className="max-w-5xl text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[1.02] tracking-tight2 text-near-black">
           {hero.headlineLines.map((line, i) => (
             <span key={line} className="block overflow-hidden">
               <span
