@@ -43,7 +43,7 @@ export default function MachineScene() {
                   modelUrl here once it's ready, e.g. modelUrl="/models/your-model.glb"
                   (place the file in /public/models). Until then this shows a
                   neutral, drag-to-rotate placeholder. */}
-              <MachineCanvas />
+              <MachineCanvas modelUrl="public/models/MOTOMAN-GP8.glb"/>
             </Suspense>
           ) : (
             <SceneSkeleton label={machine.canvasAriaLabel} />
